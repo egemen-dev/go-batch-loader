@@ -4,19 +4,20 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/egemen-dev/go-batch-loader)](https://goreportcard.com/report/github.com/egemen-dev/go-batch-loader)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**go-batch-loader** eliminates N+1 boilerplate in Go APIs. Fetch related records in parallel and group them by parent key — with a clean, generic API and zero database dependencies.
+**go-batch-loader** eliminates the boilerplate of loading related records in Go APIs. Run your batch queries in parallel and group results by parent key — with a clean, generic API and zero database dependencies.
 
 ---
 
 ## The Problem
 
-When building APIs that return parent records with related children, you typically need to:
+When building APIs that return parent records with related children, you already know to batch your queries — fetch all charges for a list of order IDs in one query, not one query per order. That part is up to you and your database driver.
+
+The repetitive part is everything around it:
 
 1. Collect parent IDs
-2. Write separate queries for each relation
-3. Execute them in parallel with `errgroup`
-4. Group results into `map[ParentID][]Child`
-5. Sometimes deduplicate
+2. Fire each batch query in parallel with `errgroup`
+3. Group results into `map[ParentID][]Child`
+4. Sometimes deduplicate
 
 This is 50-80 lines of repetitive boilerplate **per endpoint**. Here is what it typically looks like:
 
@@ -104,7 +105,7 @@ Each `Loader` wraps two functions:
 go get github.com/egemen-dev/go-batch-loader
 ```
 
-Requires **Go 1.21+**. The only external dependency is `golang.org/x/sync`.
+Requires **Go 1.22+**. The only external dependency is `golang.org/x/sync`.
 
 ---
 
