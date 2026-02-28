@@ -1,5 +1,5 @@
-// Package batchloader eliminates N+1 boilerplate in Go APIs.
-// Fetch related records in parallel and group them by parent key
+// Package batchloader eliminates the boilerplate of loading related records in Go APIs.
+// Run your batch queries in parallel and group results by parent key
 // with a clean, generic API and zero database dependencies.
 package batchloader
 
